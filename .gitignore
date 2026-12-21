@@ -1,0 +1,9 @@
+.DS_Store
+.build/
+.swiftpm/
+build/
+__pycache__/
+*.iconset/
+# icon scripts' intermediate output (the committed .icns is what the build uses)
+icon_1024.png
+contact_sheet.png
