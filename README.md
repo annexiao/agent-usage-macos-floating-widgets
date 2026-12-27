@@ -60,7 +60,9 @@ To undo it, ask your agent to follow "Removing everything" in [AGENT-SETUP.md](A
   the status line hook writes (`~/.claude/usage-widget/usage-snapshot.json`), Codex's own session logs (`~/.codex/sessions`),
   and the menu-bar icons inside the Claude and ChatGPT apps.
 - **The status line hook** reads your Claude account email from `~/.claude.json` and stores the part before
-  `@` in that snapshot, so the widget can tell accounts apart.
+  `@` in that snapshot, so the widget can tell accounts apart. Next to it, it keeps one small file per Claude Code
+  session (named by session id; it holds the session's total API time and last usage numbers) to tell a new reply
+  from an old number.
 - **Setup runs through your coding agent.** It reads your sound devices, Bluetooth addresses and Claude Code
   settings, and if your agent runs on a cloud service, that service sees what it reads.
 - **Four files end up holding your details:** both `Config.swift` files (device names, Bluetooth addresses,

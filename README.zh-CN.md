@@ -43,7 +43,7 @@ agent 会先问你要哪几个小组件，再查你的 Mac 上它们需要的东
 ## 隐私
 
 - **小组件本身不联网**，也不需要 API key。Usage 只读本地文件：status line hook 写的快照（`~/.claude/usage-widget/usage-snapshot.json`）、Codex 自己的会话记录（`~/.codex/sessions`），以及 Claude 和 ChatGPT app 里的菜单栏图标。
-- **Status line hook** 会从 `~/.claude.json` 读你的 Claude 账号邮箱，把 `@` 前面的部分存进快照，用来区分账号。
+- **Status line hook** 会从 `~/.claude.json` 读你的 Claude 账号邮箱，把 `@` 前面的部分存进快照，用来区分账号。它还会在旁边给每个 Claude Code 会话存一个小文件（文件名是会话 id，内容是这个会话的 API 累计用时和最近一次的用量数字），用来分辨新回复和旧数字。
 - **安装过程由你的 coding agent 完成。** 它会读取你的声音设备、蓝牙地址和 Claude Code 设置，如果你的 agent 在云端运行，这些内容会被它所用的服务看到。
 - **有四个文件会存着你的信息：** 两个 `Config.swift`（设备名、蓝牙地址，可能还有 Claude 账号名）和两个 `Info.plist`（你的 id）。这份留在本地，不要 push 到公开的 fork。
 

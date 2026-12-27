@@ -87,8 +87,8 @@ if they ask.
 Limits to mention when they matter to your user:
 
 - **U2 is a filter, not a second store.** There is one Claude snapshot, from the last session that
-  rendered. A session in another account replaces it, and the widget then shows "other account"
-  until the chosen account renders again. Two accounts whose emails share the part before @ look
+  got a reply. A session in another account replaces it, and the widget then shows "other account"
+  until the chosen account gets a reply. Two accounts whose emails share the part before @ look
   the same.
 - **Codex has no account choice.** It shows the newest weekly reading in the 20 most recently changed
   session files (the last 1 MB of each), whichever account wrote it.
@@ -209,6 +209,7 @@ depends on it:
 | The Claude bar stays "no reading yet" after a reply | Check the plan and that `~/.claude/usage-widget/usage-snapshot.json` now exists |
 | The Codex bar stays "no reading yet" | They need to run Codex once (a ChatGPT plan login, not an API key), then press ↻ |
 | A snapshot command exits 1 | Your terminal may lack Screen Recording permission. Look at the widget on screen instead and ask your user what they see |
+| The Claude bar shows a higher number than Claude's own usage page, and pressing ↻ after a new reply does not change it | The installed hook is older than this fix: update the repo, then run `bash usage/scripts/install-statusline.sh` again. After a reply or two, press ↻ |
 | The Claude bar stopped updating later | Find which `statusLine` is in effect: a project's `.claude/settings.json` overrides `~/.claude/settings.json`. In a project file: remove its `statusLine` there (ask first). In the user file (for example after `/statusline`): run `install-statusline.sh` again. A Claude API key instead of a plan login has no weekly window |
 | An installer says another app has the name | Leave it; ask your user what that app is |
 

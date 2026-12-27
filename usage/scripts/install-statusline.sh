@@ -6,6 +6,7 @@
 #   usage-statusline.sh        the hook (a copy of statusline/usage-statusline.sh)
 #   previous-statusline.json   the statusLine setting from before (null if none)
 #   usage-snapshot.json        written later by the hook: the reading the widget shows
+#   seen-<session id>          written later by the hook: how it tells a new reply from a re-render
 # Outside that folder it changes statusLine in settings.json, after backing that file up once
 # (settings.json.before-usage, kept on uninstall).
 # The hook runs the previous status line command afterwards, through sh -c, with the same input.
@@ -41,7 +42,7 @@ write_settings() {
 backup() { [ -e "$SETTINGS.before-usage" ] || cp -p "$SETTINGS" "$SETTINGS.before-usage"; }
 # Remove only the files this script made, and the folder if nothing else is in it.
 remove_ours() {
-  rm -f "$HOOK" "$PREV" "$DIR/usage-snapshot.json" "$DIR"/usage-snapshot.json.tmp.* "$DIR/snapshot.lock" "$MARK"
+  rm -f "$HOOK" "$PREV" "$DIR/usage-snapshot.json" "$DIR"/usage-snapshot.json.tmp.* "$DIR"/seen-* "$DIR/snapshot.lock" "$MARK"
   rmdir "$DIR/snapshot.lock.d" "$DIR" 2>/dev/null || true
 }
 

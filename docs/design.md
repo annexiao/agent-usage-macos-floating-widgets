@@ -18,7 +18,7 @@ Short reasons for the choices a person might otherwise "fix".
 - **Reset as a countdown** (`resets 2d 16h 59m`), because "how long until it resets" is the question, not the calendar date.
 - **Logos, not names.** Each bar uses the product's own monochrome menu-bar icon, read from the installed Claude and ChatGPT apps and tinted white. The app ships no logo files; without those apps (or if an update renames the icon) the bar shows the name "Claude" or "Codex" instead.
 - **Reads local files only.** Once a session has made a request, Claude Code hands its status line the 7-day window (subscription logins only); the hook saves it. Codex writes its rate limits into its own session logs. No network, no API key, no login.
-- **"ago" is when a session last confirmed the number.** The hook never writes a lower reading in the same window (an idle session can re-render an old number), but it re-stamps an equal one, so the age keeps moving while you work.
+- **"ago" is when a session last confirmed the number.** The hook saves a reading only when its session just got a reply or its number changed, whether usage went up or down, so the age keeps moving while you work. An idle session re-rendering an old number is ignored.
 - **Hourly refresh with quiet hours, plus a ↻ button.** The numbers only change when you use the tools, so frequent polling adds nothing.
 - **Status line installer wraps instead of replacing.** It saves your existing status line setting and runs its command after the hook (through `sh -c`, with the same JSON input), so what you had keeps showing. `--uninstall` puts the setting back.
 
